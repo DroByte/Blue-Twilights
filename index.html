@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blue Twilights — Blue-Light Blocking Eyewear</title>
+<meta name="description" content="Blue Twilights eyewear filters 99% of blue light — easing digital eye strain by day and protecting your sleep by night." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  /* ============================================================
+     TAILWIND THEME — tweak brand colours here
+     ============================================================ */
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          ink:        '#0F172A',   // deep navy — primary text
+          'ink-soft': '#475569',   // slate — secondary text
+          amberglow:  '#F59E0B',   // soft amber accent
+          'amber-soft':'#FEF3C7',  // pale amber wash
+          skyglow:    '#38BDF8',   // soft blue accent
+          skysoft:    '#E0F2FE'    // pale blue wash
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ============================================================
+     BASE
+     ============================================================ */
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  /* ============================================================
+     LENS TINT PILL SELECTOR
+     (custom CSS so dynamic Tailwind classes are never missed)
+     ============================================================ */
+  .lens-option {
+    border: 1px solid #E2E8F0;
+    background: #ffffff;
+    color: #475569;
+    transition: all .15s ease;
+  }
+  .lens-option:hover { border-color: #CBD5E1; background: #F8FAFC; }
+  .lens-option[aria-pressed="true"] {
+    background: #0F172A;
+    color: #ffffff;
+    border-color: #0F172A;
+  }
+  .lens-option[aria-pressed="true"] .lens-price { opacity: .85; }
+  .lens-price { opacity: .6; }
+
+  /* ============================================================
+     FAQ ACCORDION (grid-rows animation)
+     ============================================================ */
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+  }
+  .faq-panel > div { overflow: hidden; }
+  .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+  .faq-item.open .chevron { transform: rotate(180deg); }
+  .chevron { transition: transform .3s ease; }
+
+  /* ============================================================
+     MISC
+     ============================================================ */
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+  .pop { animation: pop .32s ease; }
+
+  /* Slim scrollbar inside the cart drawer */
+  #cart-items::-webkit-scrollbar { width: 6px; }
+  #cart-items::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  #cart-items::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+
+<body id="top" class="bg-white font-sans text-ink">
+
+<!-- ============================================================
+     1. STICKY NAVIGATION BAR
+     ============================================================ -->
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5">
+
+    <!-- Brand logo -->
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-ink text-amberglow">
+        <!-- glasses icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/>
+          <path stroke-linecap="round" d="M10 14h4M3 12l1.6-4.2A2 2 0 0 1 6.5 6.5h1M21 12l-1.6-4.2A2 2 0 0 0 17.5 6.5h-1"/>
+        </svg>
+      </span>
+      <span class="text-base font-extrabold tracking-tight sm:text-lg">
+        Blue<span class="text-amberglow">Twilights</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden items-center gap-8 text-sm font-medium text-ink-soft md:flex">
+      <a href="#shop"     class="transition hover:text-ink">Shop</a>
+      <a href="#benefits" class="transition hover:text-ink">Benefits</a>
+      <a href="#faq"      class="transition hover:text-ink">FAQ</a>
+    </div>
+
+    <!-- Cart button + mobile menu toggle -->
+    <div class="flex items-center gap-2">
+      <button id="cart-toggle"
+              class="relative flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-95"
+              aria-label="Open shopping cart">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l2.4 12.3a2 2 0 0 0 2 1.7h7.7a2 2 0 0 0 2-1.6L21 8H6"/>
+          <circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/>
+        </svg>
+        <span class="hidden sm:inline">Cart</span>
+        <span id="cart-count" aria-live="polite"
+              class="grid h-5 min-w-[20px] place-items-center rounded-full bg-amberglow px-1 text-[11px] font-extrabold text-ink">0</span>
+      </button>
+
+      <button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-ink md:hidden" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 py-2 md:hidden">
+    <a href="#shop"     class="block py-2.5 text-sm font-medium text-ink-soft">Shop</a>
+    <a href="#benefits" class="block py-2.5 text-sm font-medium text-ink-soft">Benefits</a>
+    <a href="#faq"      class="block py-2.5 text-sm font-medium text-ink-soft">FAQ</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     2. HERO SECTION
+     ============================================================ -->
+<section class="relative overflow-hidden">
+  <!-- decorative blobs -->
+  <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-skysoft opacity-70 blur-3xl"></div>
+  <div class="pointer-events-none absolute -left-24 top-48 h-80 w-80 rounded-full bg-amber-soft opacity-70 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
+
+    <!-- Copy -->
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-amberglow"></span>
+        Filters up to 99% of blue light
+      </span>
+
+      <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+        See clearer.<br />Sleep <span class="text-amberglow">deeper.</span>
+      </h1>
+
+      <p class="mt-5 max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg">
+        Blue Twilights eyewear blocks the harsh blue light pouring off your screens —
+        easing digital eye strain during the day and protecting your natural
+        sleep rhythm after dark.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#shop"
+           class="rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-ink/20 transition hover:bg-slate-800 active:scale-95">
+          Shop Frames
+        </a>
+        <a href="#benefits"
+           class="rounded-full border border-slate-300 px-7 py-3.5 text-sm font-bold text-ink transition hover:border-ink hover:bg-slate-50">
+          Why blue light matters
+        </a>
+      </div>
+
+      <!-- Trust stats -->
+      <dl class="mt-10 grid max-w-md grid-cols-3 gap-4">
+        <div>
+          <dt class="text-2xl font-extrabold text-ink sm:text-3xl">99%</dt>
+          <dd class="mt-0.5 text-xs leading-snug text-ink-soft">Blue light filtered</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-extrabold text-ink sm:text-3xl">12h</dt>
+          <dd class="mt-0.5 text-xs leading-snug text-ink-soft">All-day comfort</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-extrabold text-ink sm:text-3xl">4.9★</dt>
+          <dd class="mt-0.5 text-xs leading-snug text-ink-soft">2,400+ reviews</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Hero image -->
+    <div class="relative">
+      <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-skysoft via-white to-amber-soft p-3 shadow-2xl shadow-slate-200/70">
+        <!-- 🔁 REPLACE THIS IMAGE URL with your hero lifestyle photo -->
+        <img src="https://placehold.co/1000x800/0F172A/E0F2FE?text=Hero+Lifestyle+Image"
+             alt="Person wearing Blue Twilights blue-light blocking glasses at a desk"
+             class="aspect-[5/4] w-full rounded-2xl object-cover" />
+      </div>
+
+      <!-- Floating card -->
+      <div class="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xl sm:left-8">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-amber-soft text-amberglow">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold text-ink">Amber Night Lens</p>
+          <p class="text-[11px] text-ink-soft">Active · blocks evening blue light</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. PRODUCT CATALOG GRID
+     ============================================================ -->
+<section id="shop" class="scroll-mt-24 border-t border-slate-100 bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-5">
+
+    <div class="mb-10 max-w-2xl">
+      <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-amberglow">The Collection</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Find your frame</h2>
+      <p class="mt-3 text-ink-soft">
+        Four signature silhouettes, each available with a <strong class="font-semibold text-ink">Clear Day Lens</strong>
+        for screen work or an <strong class="font-semibold text-ink">Amber Night Lens</strong> for evening wind-down.
+      </p>
+    </div>
+
+    <!-- Products are injected here by JavaScript -->
+    <div id="product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. KEY BENEFITS SECTION
+     ============================================================ -->
+<section id="benefits" class="scroll-mt-24 bg-slate-50 py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-5">
+
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-amberglow">Built for screen life</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Three reasons your eyes will thank you</h2>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+
+      <!-- Benefit 1 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-skysoft text-ink">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5.5c0 4.4-3 8.1-7 9.5-4-1.4-7-5.1-7-9.5V6l7-3Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.4-3.6"/>
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold">Blue-Light Filtration</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          Our lenses filter up to 99% of harmful high-energy blue light between 400–455nm —
+          the exact band emitted by laptops, phones and monitors.
+        </p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-amber-soft text-amberglow">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8l-1.4 1.4m-10 10L5.6 18.4"/>
+            <circle cx="12" cy="12" r="3.2"/>
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold">Anti-Glare Coating</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          A multi-layer anti-reflective coating eliminates harsh screen reflections and
+          smudges, so you can work through long sessions without squinting.
+        </p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-skysoft text-ink">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.2 4.5c-6 .5-11 4-13.4 9.6L4 20l1.6-1.2c1.6 1 3.6 1.2 5.4.4 4.4-1.9 7.6-6.6 9.2-14.7Z"/>
+            <path stroke-linecap="round" d="M4.5 19.5c3-4 6-6.4 9-8"/>
+          </svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold">Lightweight Comfort</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          At just 18 grams, our frames are built from flexible TR-90 and titanium —
+          featherlight, adjustable, and comfortable enough to forget you're wearing them.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. FAQ ACCORDION
+     ============================================================ -->
+<section id="faq" class="scroll-mt-24 bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-3xl px-5">
+
+    <div class="mb-10 text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-amberglow">Questions</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Blue-light glasses, explained</h2>
+    </div>
+
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+
+      <!-- FAQ 1 -->
+      <div class="faq-item">
+        <button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left"
+                aria-expanded="false">
+          <span class="text-base font-bold text-ink">Do blue-light glasses actually work?</span>
+          <svg class="chevron h-5 w-5 shrink-0 text-ink-soft" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="faq-panel">
+          <div>
+            <p class="pb-5 pr-8 text-sm leading-relaxed text-ink-soft">
+              Yes. Our lenses filter the 400–455nm wavelength range, which is the most
+              disruptive part of the blue-light spectrum for the human eye. Studies show
+              that reducing exposure to this range in the evening helps the body produce
+              melatonin naturally, making it easier to fall asleep and stay asleep. During
+              the day, the anti-glare coating reduces the flicker and reflection that cause
+              digital eye strain.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left"
+                aria-expanded="false">
+          <span class="text-base font-bold text-ink">Should I choose Clear Day or Amber Night lenses?</span>
+          <svg class="chevron h-5 w-5 shrink-0 text-ink-soft" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="faq-panel">
+          <div>
+            <p class="pb-5 pr-8 text-sm leading-relaxed text-ink-soft">
+              <strong class="font-semibold text-ink">Clear Day Lens</strong> looks like a
+              normal pair of glasses and is ideal for office work, coding, studying and
+              gaming — it filters blue light without changing how colours appear on screen.
+              <strong class="font-semibold text-ink">Amber Night Lens</strong> has a warm
+              amber tint that blocks a broader range of blue light, making it the best pick
+              for the two hours before bed. Many customers buy one of each and switch.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <button class="faq-trigger flex w-full items-center justify-between gap-4 py-5 text-left"
+                aria-expanded="false">
+          <span class="text-base font-bold text-ink">Can I wear them over contact lenses or with a prescription?</span>
+          <svg class="chevron h-5 w-5 shrink-0 text-ink-soft" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="faq-panel">
+          <div>
+            <p class="pb-5 pr-8 text-sm leading-relaxed text-ink-soft">
+              Absolutely — all Blue Twilights frames are contact-lens friendly. If you need
+              vision correction, every frame can be fitted with your prescription at
+              checkout. Just add a note with your prescription details when you message us
+              on WhatsApp, and our optician team will confirm the fit before dispatch.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. FOOTER
+     ============================================================ -->
+<footer class="border-t border-slate-200 bg-ink text-slate-300">
+  <div class="mx-auto max-w-7xl px-5 py-14">
+
+    <div class="grid gap-10 md:grid-cols-4">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-amberglow">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/>
+              <path stroke-linecap="round" d="M10 14h4M3 12l1.6-4.2A2 2 0 0 1 6.5 6.5h1M21 12l-1.6-4.2A2 2 0 0 0 17.5 6.5h-1"/>
+            </svg>
+          </span>
+          <span class="text-lg font-extrabold text-white">Blue<span class="text-amberglow">Twilights</span></span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+          Blue-light blocking eyewear designed for remote workers, gamers, students and
+          anyone who spends their day in front of a screen.
+        </p>
+
+        <!-- Socials -->
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 4c.5 2.4 2 4 4.5 4.3v3c-1.7 0-3.2-.5-4.5-1.4v6.6a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v3.1a2.5 2.5 0 1 0 1.8 2.4V4H15Z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="X" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-slate-300 transition hover:bg-white/20 hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l16 16M20 4L4 20"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop links -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-white">Shop</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+          <li><a href="#shop" class="transition hover:text-white">All Frames</a></li>
+          <li><a href="#shop" class="transition hover:text-white">Clear Day Lens</a></li>
+          <li><a href="#shop" class="transition hover:text-white">Amber Night Lens</a></li>
+          <li><a href="#benefits" class="transition hover:text-white">Benefits</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+          <li><a href="mailto:hello@bluetwilights.com" class="transition hover:text-white">hello@bluetwilights.com</a></li>
+          <li><a href="https://wa.me/15551234567" class="transition hover:text-white">WhatsApp Support</a></li>
+          <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+          <li><a href="#" class="transition hover:text-white">Shipping &amp; Returns</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <p>&copy; <span id="year"></span> Blue Twilights. All rights reserved.</p>
+      <p>Designed for people who live on screens.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     6. SLIDE-OUT SHOPPING CART
+     ============================================================ -->
+<div id="cart-overlay"
+     class="pointer-events-none fixed inset-0 z-50 bg-ink/40 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
+
+<aside id="cart-drawer"
+       role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true"
+       class="fixed right-0 top-0 z-[60] flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out">
+
+  <!-- Drawer header -->
+  <header class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+    <div class="flex items-center gap-2">
+      <h2 class="text-lg font-extrabold text-ink">Your Cart</h2>
+      <span id="cart-count-inline" class="rounded-full bg-skysoft px-2 py-0.5 text-[11px] font-bold text-ink">0</span>
+    </div>
+    <button id="cart-close" class="grid h-9 w-9 place-items-center rounded-full text-ink-soft transition hover:bg-slate-100 hover:text-ink" aria-label="Close cart">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Drawer body (items) -->
+  <div id="cart-items" class="flex-1 space-y-4 overflow-y-auto px-5 py-5"></div>
+
+  <!-- Drawer footer (subtotal + checkout) -->
+  <footer class="border-t border-slate-200 bg-slate-50 px-5 py-5">
+
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium text-ink-soft">Subtotal</span>
+      <span id="cart-subtotal" class="text-xl font-extrabold text-ink">$0.00</span>
+    </div>
+    <p class="mt-1 text-[11px] text-ink-soft">Shipping &amp; taxes calculated at checkout.</p>
+
+    <button id="checkout-whatsapp"
+            class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+            style="background:#128C7E">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.5 5.3L2 22l4.98-1.63a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.72 13.9c-.24.68-1.4 1.32-1.94 1.36-.54.06-1.02.24-3.44-.72-2.9-1.16-4.72-4.16-4.86-4.36-.14-.2-1.16-1.56-1.16-2.98 0-1.42.74-2.12 1-2.42.26-.3.56-.36.76-.36.2 0 .4 0 .58.02.18.02.44-.08.68.52.24.6.84 2.06.92 2.2.08.16.12.34.02.54-.1.2-.16.32-.32.5-.16.18-.34.4-.24.6.1.2.44.76.96 1.24.66.6 1.22.8 1.42.9.2.1.32.08.44-.06.12-.14.52-.6.66-.82.14-.2.28-.16.48-.1.2.08.14.1.34.2.2.1 1.66.8 1.94.94.28.14.46.2.54.34.08.14.08.78-.16 1.46Z"/>
+      </svg>
+      Checkout via WhatsApp
+    </button>
+
+    <button id="copy-summary"
+            class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-ink transition hover:border-ink hover:bg-slate-100 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+      Copy Order Summary
+    </button>
+
+    <p class="mt-3 text-center text-[11px] text-ink-soft">
+      Prefer card payment?
+      <a id="payment-link" href="#" target="_blank" rel="noopener" class="font-semibold text-ink underline underline-offset-2">Use our secure payment link →</a>
+    </p>
+  </footer>
+</aside>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast"
+     class="pointer-events-none fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 translate-y-4 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all duration-300">
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ================================================================
+   ⚙️  CONFIG — edit these three things and you're live
+   ================================================================ */
+const CONFIG = {
+  brandName:       'Blue Twilights',
+  whatsappNumber:  '15551234567',                       // digits only, incl. country code
+  paymentLink:     'https://buy.stripe.com/test_000000', // 🔁 your Stripe/PayPal payment link
+  currencySymbol:  '$'
+};
+
+/* ================================================================
+   🕶️  LENS OPTIONS — reused by every product
+   `delta` is added to the base frame price.
+   ================================================================ */
+const LENS_OPTIONS = [
+  { id: 'clear', label: 'Clear Day Lens',  delta: 0,  swatch: '#E2E8F0' },
+  { id: 'amber', label: 'Amber Night Lens', delta: 10, swatch: '#F59E0B' }
+];
+
+/* ================================================================
+   🛍️  PRODUCTS — replace names, prices and image URLs here
+   ================================================================ */
+const PRODUCTS = [
+  {
+    id: 'classic-tortoise',
+    name: 'Classic Tortoise',
+    tagline: 'Warm acetate frames for all-day wear',
+    price: 89,
+    badge: 'Bestseller',
+    image: 'https://placehold.co/600x600/1E293B/E0F2FE?text=Classic+Tortoise',
+    lenses: LENS_OPTIONS
+  },
+  {
+    id: 'matte-black-aviator',
+    name: 'Matte Black Aviator',
+    tagline: 'Slim metal frame, maximum coverage',
+    price: 99,
+    badge: '',
+    image: 'https://placehold.co/600x600/0F172A/E0F2FE?text=Matte+Black+Aviator',
+    lenses: LENS_OPTIONS
+  },
+  {
+    id: 'crystal-clear-round',
+    name: 'Crystal Clear Round',
+    tagline: 'Lightweight transparent finish',
+    price: 79,
+    badge: 'New',
+    image: 'https://placehold.co/600x600/E0F2FE/0F172A?text=Crystal+Clear+Round',
+    lenses: LENS_OPTIONS
+  },
+  {
+    id: 'rimless-pro',
+    name: 'Rimless Pro',
+    tagline: 'Barely-there feel for long sessions',
+    price: 119,
+    badge: 'Pro Pick',
+    image: 'https://placehold.co/600x600/334155/E0F2FE?text=Rimless+Pro',
+    lenses: LENS_OPTIONS
+  }
+];
+
+/* ================================================================
+   🔧  STATE & HELPERS
+   ================================================================ */
+const CART_KEY = 'bluetwilights_cart_v1';
+let cart = [];
+const selectedLens = {}; // productId -> lensId
+
+const $  = (sel) => document.querySelector(sel);
+
+const money = (n) => `${CONFIG.currencySymbol}${Number(n).toFixed(2)}`;
+
+const getProduct = (id) => PRODUCTS.find(p => p.id === id);
+const getLens    = (product, lensId) =>
+  (product.lenses.find(l => l.id === lensId) || product.lenses[0]);
+
+/** Total price for one cart line (unit price × qty) */
+function lineTotal(item) {
+  const p = getProduct(item.productId);
+  if (!p) return 0;
+  const l = getLens(p, item.lensId);
+  return (p.price + l.delta) * item.qty;
+}
+
+/* ================================================================
+   🎨  RENDER: PRODUCT GRID
+   ================================================================ */
+function renderProducts() {
+  const grid = $('#product-grid');
+
+  grid.innerHTML = PRODUCTS.map(product => {
+    // Default the lens selection to the first option
+    selectedLens[product.id] = product.lenses[0].id;
+
+    const lensButtons = product.lenses.map((lens, i) => `
+      <button type="button"
+              class="lens-option flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold"
+              data-lens="${lens.id}"
+              aria-pressed="${i === 0}">
+        <span class="h-3 w-3 shrink-0 rounded-full ring-1 ring-black/10" style="background:${lens.swatch}"></span>
+        <span class="truncate">${lens.label}</span>
+        ${lens.delta ? `<span class="lens-price ml-auto shrink-0 text-[10px] font-bold">+${money(lens.delta)}</span>` : ''}
+      </button>
+    `).join('');
+
+    return `
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+
+        <!-- Image placeholder -->
+        <div class="relative aspect-square overflow-hidden bg-gradient-to-br from-skysoft to-white">
+          <img src="${product.image}" alt="${product.name}" loading="lazy"
+               class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          ${product.badge ? `
+            <span class="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[11px] font-extrabold text-white">
+              ${product.badge}
+            </span>` : ''}
+        </div>
+
+        <!-- Details -->
+        <div class="flex flex-1 flex-col p-5">
+          <h3 class="text-base font-bold text-ink">${product.name}</h3>
+          <p class="mt-1 text-sm leading-snug text-ink-soft">${product.tagline}</p>
+          <p class="mt-3 text-xl font-extrabold text-ink">${money(product.price)}</p>
+
+          <!-- Lens tint selector -->
+          <div class="mt-4">
+            <p class="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-ink-soft">Lens tint</p>
+            <div class="lens-picker flex flex-col gap-2" data-product-id="${product.id}">
+              ${lensButtons}
+            </div>
+          </div>
+
+          <!-- Add to cart -->
+          <button type="button"
+                  data-add-to-cart="${product.id}"
+                  class="mt-5 w-full rounded-xl bg-ink px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800 active:scale-[0.98]">
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ================================================================
+   🛒  RENDER: CART DRAWER
+   ================================================================ */
+function renderCart() {
+  const itemsEl     = $('#cart-items');
+  const badge       = $('#cart-count');
+  const inlineBadge = $('#cart-count-inline');
+  const totalItems  = cart.reduce((sum, i) => sum + i.qty, 0);
+
+  badge.textContent = totalItems;
+  inlineBadge.textContent = totalItems;
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `
+      <div class="flex h-full flex-col items-center justify-center gap-3 py-16 text-center">
+        <div class="grid h-16 w-16 place-items-center rounded-full bg-skysoft text-2xl">🕶️</div>
+        <p class="font-bold text-ink">Your cart is empty</p>
+        <p class="max-w-[220px] text-sm text-ink-soft">Add a pair of frames and start protecting your eyes.</p>
+        <button data-close-cart class="mt-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
+          Browse frames
+        </button>
+      </div>`;
+  } else {
+    itemsEl.innerHTML = cart.map(renderCartItem).join('');
+  }
+
+  const subtotal = cart.reduce((sum, i) => sum + lineTotal(i), 0);
+  $('#cart-subtotal').textContent = money(subtotal);
+
+  const isEmpty = cart.length === 0;
+  $('#checkout-whatsapp').disabled = isEmpty;
+  $('#copy-summary').disabled = isEmpty;
+  $('#payment-link').classList.toggle('pointer-events-none', isEmpty);
+  $('#payment-link').classList.toggle('opacity-40', isEmpty);
+}
+
+function renderCartItem(item) {
+  const product = getProduct(item.productId);
+  if (!product) return '';
+  const lens = getLens(product, item.lensId);
+
+  return `
+    <div class="flex gap-4 border-b border-slate-100 pb-4" data-key="${item.key}">
+
+      <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-skysoft">
+        <img src="${product.image}" alt="${product.name}" class="h-full w-full object-cover" />
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-bold text-ink">${product.name}</p>
+            <p class="mt-0.5 flex items-center gap-1.5 text-xs text-ink-soft">
+              <span class="inline-block h-2.5 w-2.5 rounded-full ring-1 ring-black/10" style="background:${lens.swatch}"></span>
+              ${lens.label}
+            </p>
+          </div>
+          <p class="shrink-0 text-sm font-bold text-ink">${money(lineTotal(item))}</p>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between">
+          <!-- Quantity stepper -->
+          <div class="flex items-center rounded-full border border-slate-200">
+            <button data-action="dec" aria-label="Decrease quantity"
+                    class="grid h-7 w-7 place-items-center rounded-full text-ink-soft transition hover:bg-slate-100">−</button>
+            <span class="w-7 text-center text-sm font-bold text-ink">${item.qty}</span>
+            <button data-action="inc" aria-label="Increase quantity"
+                    class="grid h-7 w-7 place-items-center rounded-full text-ink-soft transition hover:bg-slate-100">+</button>
+          </div>
+
+          <button data-action="remove"
+                  class="text-xs font-medium text-ink-soft underline underline-offset-2 transition hover:text-ink">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ================================================================
+   💾  CART PERSISTENCE
+   ================================================================ */
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* ignore */ }
+}
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    // Drop any items whose product no longer exists in PRODUCTS
+    cart = raw
+      .filter(i => PRODUCTS.some(p => p.id === i.productId))
+      .map(i => ({
+        key: `${i.productId}::${i.lensId}`,
+        productId: i.productId,
+        lensId: i.lensId,
+        qty: Math.max(1, Number(i.qty) || 1)
+      }));
+  } catch (e) {
+    cart = [];
+  }
+}
+
+/* ================================================================
+   ➕  CART ACTIONS
+   ================================================================ */
+function addToCart(productId) {
+  const lensId = selectedLens[productId] || getProduct(productId).lenses[0].id;
+  const key = `${productId}::${lensId}`;
+
+  const existing = cart.find(i => i.key === key);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ key, productId, lensId, qty: 1 });
+  }
+
+  saveCart();
+  renderCart();
+
+  // Bounce the cart badge
+  const badge = $('#cart-count');
+  badge.classList.remove('pop');
+  void badge.offsetWidth; // force reflow to restart animation
+  badge.classList.add('pop');
+
+  showToast('Added to cart ✓');
+}
+
+/* ================================================================
+   🪟  DRAWER OPEN / CLOSE
+   ================================================================ */
+function openCart() {
+  $('#cart-drawer').classList.remove('translate-x-full');
+  $('#cart-drawer').setAttribute('aria-hidden', 'false');
+  $('#cart-overlay').classList.remove('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  $('#cart-drawer').classList.add('translate-x-full');
+  $('#cart-drawer').setAttribute('aria-hidden', 'true');
+  $('#cart-overlay').classList.add('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = '';
+}
+
+/* ================================================================
+   📝  ORDER SUMMARY → WHATSAPP
+   ================================================================ */
+function buildOrderMessage() {
+  const lines = cart.map((item, index) => {
+    const product = getProduct(item.productId);
+    const lens = getLens(product, item.lensId);
+    return `${index + 1}. ${product.name} — ${lens.label} × ${item.qty} — ${money(lineTotal(item))}`;
+  });
+
+  const subtotal = cart.reduce((sum, i) => sum + lineTotal(i), 0);
+
+  return [
+    `Hi ${CONFIG.brandName}! I'd like to place an order:`,
+    '',
+    ...lines,
+    '',
+    `Subtotal: ${money(subtotal)}`
+  ].join('\n');
+}
+
+function checkoutViaWhatsApp() {
+  if (cart.length === 0) return;
+  const message = buildOrderMessage();
+  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+async function copyOrderSummary() {
+  if (cart.length === 0) return;
+  const message = buildOrderMessage();
+
+  try {
+    await navigator.clipboard.writeText(message);
+    showToast('Order summary copied 📋');
+  } catch (e) {
+    // Fallback for older browsers / insecure contexts
+    const ta = document.createElement('textarea');
+    ta.value = message;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('Order summary copied 📋'); }
+    catch (err) { showToast('Copy failed — please copy manually'); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ================================================================
+   🔔  TOAST
+   ================================================================ */
+let toastTimer;
+function showToast(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.classList.remove('opacity-0', 'translate-y-4');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-4');
+  }, 2200);
+}
+
+/* ================================================================
+   🖱️  EVENT BINDING
+   ================================================================ */
+function bindEvents() {
+
+  /* ---- Product grid: lens selection + add to cart (delegated) ---- */
+  $('#product-grid').addEventListener('click', (e) => {
+    // Lens pill clicked
+    const lensBtn = e.target.closest('.lens-option');
+    if (lensBtn) {
+      const picker = lensBtn.closest('.lens-picker');
+      const productId = picker.dataset.productId;
+
+      selectedLens[productId] = lensBtn.dataset.lens;
+
+      picker.querySelectorAll('.lens-option').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === lensBtn));
+      });
+      return;
+    }
+
+    // Add to cart clicked
+    const addBtn = e.target.closest('[data-add-to-cart]');
+    if (addBtn) {
+      addToCart(addBtn.dataset.addToCart);
+
+      // Button feedback
+      const original = addBtn.textContent;
+      addBtn.textContent = 'Added ✓';
+      addBtn.disabled = true;
+      setTimeout(() => {
+        addBtn.textContent = original;
+        addBtn.disabled = false;
+      }, 1100);
+    }
+  });
+
+  /* ---- Cart drawer open / close ---- */
+  $('#cart-toggle').addEventListener('click', openCart);
+  $('#cart-close').addEventListener('click', closeCart);
+  $('#cart-overlay').addEventListener('click', closeCart);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  /* ---- Cart item controls (delegated) ---- */
+  $('#cart-items').addEventListener('click', (e) => {
+    // "Browse frames" button in the empty state
+    if (e.target.closest('[data-close-cart]')) {
+      closeCart();
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    const actionBtn = e.target.closest('[data-action]');
+    if (!actionBtn) return;
+
+    const row = actionBtn.closest('[data-key]');
+    if (!row) return;
+
+    const key = row.dataset.key;
+    const item = cart.find(i => i.key === key);
+    if (!item) return;
+
+    const action = actionBtn.dataset.action;
+    if (action === 'inc') item.qty += 1;
+    if (action === 'dec') item.qty -= 1;
+    if (action === 'remove') item.qty = 0;
+
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.key !== key);
+    }
+
+    saveCart();
+    renderCart();
+  });
+
+  /* ---- Checkout ---- */
+  $('#checkout-whatsapp').addEventListener('click', checkoutViaWhatsApp);
+  $('#copy-summary').addEventListener('click', copyOrderSummary);
+
+  /* ---- Payment link ---- */
+  $('#payment-link').href = CONFIG.paymentLink;
+
+  /* ---- Mobile menu ---- */
+  const menuToggle = $('#menu-toggle');
+  const mobileMenu = $('#mobile-menu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Close mobile menu when a link is tapped
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      // Open the clicked one (if it wasn't already open)
+      if (!wasOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---- Footer year ---- */
+  $('#year').textContent = new Date().getFullYear();
+}
+
+/* ================================================================
+   🚀  INIT
+   ================================================================ */
+function init() {
+  loadCart();
+  renderProducts();
+  bindEvents();
+  renderCart();
+}
+
+init();
+</script>
+</body>
+</html>
